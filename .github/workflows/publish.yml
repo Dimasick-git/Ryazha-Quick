@@ -1,7 +1,7 @@
 name: Publish sys-quick
 on:
   push:
-    tags: ['*-sys-quick']
+    branches: ['build/*-sys-quick']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,6 +19,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          TAG=${TAG#build/}
           [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+-sys-quick$ ]]
           cd dist
           sha256sum --strict -c SHA256SUMS.txt
@@ -26,6 +27,6 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${files[@]}" --clobber
           else
-            gh release create "$TAG" --verify-tag --title "sys-quick ${TAG%-sys-quick}" --notes-file notes.md "${files[@]}"
+            gh release create "$TAG" --target main --title "sys-quick ${TAG%-sys-quick}" --notes-file notes.md "${files[@]}"
           fi
 
