@@ -1,7 +1,7 @@
 name: Publish sys-quick
 on:
   push:
-    branches: ['build/*-sys-quick']
+    branches: ['build/*']
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG=${TAG#build/}
-          [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+-sys-quick$ ]]
+          [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-sys-quick)?$ ]]
           cd dist
           sha256sum --strict -c SHA256SUMS.txt
           files=(sys-quick.zip exefs.nsp SHA256SUMS.txt)
